@@ -53,7 +53,7 @@ export function SiteFooter() {
           <span>
             {'©'} {new Date().getFullYear()} {site.brand.name} · {site.person.name}
           </span>
-          <span>Every call answered. Every job booked.</span>
+          <span>{site.footer.closing}</span>
         </div>
       </div>
     </footer>

@@ -1,15 +1,16 @@
 # aibaker.io
 
-Marketing site for AI Baker: AI missed-call recovery and booking for Austin contractors and local businesses. Single page, React + Vite + Tailwind, served by a tiny Node server on Railway.
+Marketing site for AI Baker: private, on-premises AI (local models, private chat with SSO, document search, managed service) for CPA, law, engineering, and medical offices. Single page, React + Vite + Tailwind, served by a tiny Node server on Railway.
 
 ## Edit the copy
 
-Everything on the page (headline, offer, pricing, FAQ, contact details, games, case studies) lives in **`src/content/site.ts`**. Search that file for `TODO` to find the things that still need real values:
+Everything on the page (headline, industries, offer phases and pricing, FAQ, contact details, case studies) lives in **`src/content/site.ts`**. Search that file for `TODO` to find the things that still need real values:
 
 - `cta.bookingUrl` — a Calendly / Cal.com / Google appointment link (currently scrolls to the form)
-- `offer.price` — the flat monthly rate (hidden until set)
+- `offer.phases[].price` — assessment, pilot, and monthly prices (each says "Quoted on the call" until set)
+- `person.location` — confirm the service area
 - `offer.guarantee` — optional
-- `proof.demoVideoUrl` — 60-second screen capture of the AI booking a job
+- `proof.demoVideoUrl` — short screen capture of the local assistant answering from documents
 - `testimonials` — section is hidden while empty
 
 ## Portfolio images
