@@ -19,7 +19,6 @@ export const site = {
     firstName: "Ronald",
     initials: "RB",
     title: "Founder, AI Baker",
-    // TODO: confirm. The new target market is Chicago-suburb firms; change this if you're serving them on-site.
     location: "Austin, TX",
     // Local copy of Ronald's LinkedIn photo; keep the full square composition.
     photo: "/ronald.jpg",
@@ -44,7 +43,7 @@ export const site = {
 
   pain: {
     heading: "Your people are already using AI. You just can't see where the data goes.",
-    body: "Staff paste client documents into free chatbots because it saves them an hour. Regulators and bar associations have noticed: the IRS now tells tax practitioners to protect taxpayer data when they use AI, the ABA says lawyers must understand where confidential information goes, and Illinois courts expect AI use to be supervised. Banning it doesn't work. Giving them a safe one does.",
+    body: "Staff paste client documents into free chatbots because it saves them an hour. Regulators and bar associations have noticed: the IRS now tells tax practitioners to protect taxpayer data when they use AI, and the ABA and the State Bar of Texas say lawyers must understand where confidential information goes. Banning it doesn't work. Giving them a safe one does.",
     points: [
       {
         title: "Client data in someone else's cloud",
@@ -103,7 +102,7 @@ export const site = {
       {
         key: "law",
         title: "Law firms",
-        text: "ABA Formal Opinion 512 asks lawyers to understand how an AI tool handles confidential information before using it. The Illinois Supreme Court's AI policy expects lawyers to stay accountable for what it produces. Local AI makes the first question easy to answer.",
+        text: "ABA Formal Opinion 512 and Texas Ethics Opinion 705 both ask lawyers to understand how an AI tool handles confidential information before using it, and to stay accountable for what it produces. Local AI makes the first question easy to answer.",
         examples: ["Find every prior brief on an issue across the firm's files", "First drafts of letters, motions, and summaries", "Matter-level access so ethical walls hold"],
       },
       {
