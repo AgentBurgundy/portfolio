@@ -2,9 +2,8 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { useLocation } from 'react-router-dom'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import clsx from 'clsx'
-import { site, type CaseStudy } from '../content/site'
+import { site, type CaseStudy, type Industry } from '../content/site'
 import { OpsFeed } from '../components/demo/OpsFeed'
-import { PhoneIcon } from '../components/site/SiteHeader'
 import { sendContactMessage, validateContactForm, type ContactFormData } from '../lib/contact'
 import { trackEvent } from '../lib/analytics'
 
@@ -60,12 +59,12 @@ export function HomePage() {
       <Hero />
       <Pain />
       <Automate />
+      <Industries />
       <HowItWorks />
       <Proof />
       <Offer />
       <About />
       <Testimonials />
-      <Games />
       <Faq />
       <Contact />
     </>
@@ -181,7 +180,7 @@ function Automate() {
     <section id="automate" className="scroll-mt-20">
       <div className="container-x py-20 lg:py-28">
         <Reveal>
-          <SectionHeading eyebrow="What I automate" title={a.heading} sub={a.sub} />
+          <SectionHeading eyebrow="What you get" title={a.heading} sub={a.sub} />
         </Reveal>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {a.groups.map((group, gi) => {
@@ -195,7 +194,7 @@ function Automate() {
                       <p className={clsx('mt-0.5 text-[14px]', front ? 'text-moss' : 'text-ember-deep')}>{group.blurb}</p>
                     </div>
                     <span className={clsx('grid h-11 w-11 place-items-center rounded-2xl bg-white shadow-card', front ? 'text-moss' : 'text-ember')}>
-                      {front ? <PhoneIcon className="h-5 w-5" /> : <GearIcon />}
+                      {front ? <ChatIcon /> : <ServerIcon />}
                     </span>
                   </div>
                   <ul className="divide-y divide-line px-7">
@@ -218,6 +217,47 @@ function Automate() {
         </div>
       </div>
     </section>
+  )
+}
+
+/* ───────────────── industries ───────────────── */
+
+function Industries() {
+  const ind = site.industries
+  return (
+    <section id="industries" className="scroll-mt-20 bg-paper-deep/60">
+      <div className="container-x py-20 lg:py-28">
+        <Reveal>
+          <SectionHeading eyebrow="Who it's for" title={ind.heading} sub={ind.sub} />
+        </Reveal>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {ind.items.map((it, i) => (
+            <Reveal key={it.key} delay={(i % 2) * 0.08}>
+              <IndustryCard it={it} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function IndustryCard({ it }: { it: Industry }) {
+  return (
+    <article className="card flex h-full flex-col p-7">
+      <h3 className="font-display text-[22px] font-bold leading-tight">{it.title}</h3>
+      <p className="mt-3 text-[15.5px] leading-relaxed text-ink-muted">{it.text}</p>
+      <ul className="mt-6 space-y-2.5 border-t border-line pt-6">
+        {it.examples.map((ex) => (
+          <li key={ex} className="flex gap-3 text-[15px] text-ink-soft">
+            <span className="mt-[3px] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-moss-soft text-moss">
+              <CheckIcon />
+            </span>
+            {ex}
+          </li>
+        ))}
+      </ul>
+    </article>
   )
 }
 
@@ -262,7 +302,7 @@ function Proof() {
               <div className="aspect-video overflow-hidden rounded-2xl bg-ink">
                 <iframe
                   src={site.proof.demoVideoUrl}
-                  title="Watch the AI take a call and book the job"
+                  title="Watch a private AI assistant answer from a firm's own documents"
                   className="h-full w-full"
                   allow="autoplay; fullscreen; picture-in-picture"
                   allowFullScreen
@@ -272,7 +312,7 @@ function Proof() {
           </Reveal>
         )}
 
-        <div className="mt-12 grid gap-6">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {site.proof.cases.map((c, i) => (
             <Reveal key={c.name} delay={i * 0.1}>
               <CaseCard c={c} />
@@ -292,25 +332,33 @@ function CaseCard({ c }: { c: CaseStudy }) {
         <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <img
-              src={c.logo}
-              alt=""
-              width={64}
-              height={64}
-              loading="lazy"
-              decoding="async"
-              className="h-14 w-14 shrink-0 rounded-2xl bg-white object-contain shadow-card sm:h-16 sm:w-16"
-            />
+            {c.logo ? (
+              <img
+                src={c.logo}
+                alt=""
+                width={64}
+                height={64}
+                loading="lazy"
+                decoding="async"
+                className="h-14 w-14 shrink-0 rounded-2xl bg-white object-contain shadow-card sm:h-16 sm:w-16"
+              />
+            ) : (
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white text-ink shadow-card sm:h-16 sm:w-16">
+                <ServerIcon />
+              </span>
+            )}
             <span className="font-display text-[26px] font-extrabold tracking-tight">{c.name}</span>
           </div>
-          <a
-            href={c.url}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-[13px] font-medium transition hover:bg-white/25"
-          >
-            Visit <ArrowIcon className="h-3.5 w-3.5 -rotate-45" />
-          </a>
+          {c.url && (
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-[13px] font-medium transition hover:bg-white/25"
+            >
+              Visit <ArrowIcon className="h-3.5 w-3.5 -rotate-45" />
+            </a>
+          )}
         </div>
         <p className="mt-2 text-[14px] text-white/75">{c.kicker}</p>
         <MiniUi variant={c.accent} />
@@ -342,9 +390,9 @@ function MiniUi({ variant }: { variant: 'ember' | 'ink' }) {
         ['Follow-up · Day 3', 'Scheduled'],
       ]
     : [
-        ['Cart abandoned', 'Email drafted'],
-        ['"Is it in stock?"', 'Reply sent'],
-        ['10% code applied', 'Recovered ✓'],
+        ['Model · served locally', 'Running'],
+        ['"Summarize the 2019 report"', '3 sources ✓'],
+        ['Data sent to cloud', '0 bytes'],
       ]
   return (
     <div className="mt-6 rounded-2xl bg-white/10 p-3 backdrop-blur-sm">
@@ -377,24 +425,26 @@ function Offer() {
             <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-ember/10 blur-3xl" />
             <div className="relative flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <span className="eyebrow">Monthly retainer</span>
+                <span className="eyebrow">Assessment · Pilot · Managed</span>
                 <h3 className="mt-2 font-display text-[28px] font-bold leading-tight sm:text-[32px]">{o.name}</h3>
                 <p className="mt-2 text-[15px] text-ink-muted">{o.setupNote}</p>
               </div>
-              <div className="shrink-0 sm:text-right">
-                {o.price ? (
-                  <>
-                    <div className="font-display text-[40px] font-extrabold leading-none tracking-tight">{o.price}</div>
-                    <div className="mt-1 text-[13px] text-ink-faint">flat, everything included</div>
-                  </>
-                ) : (
-                  <>
-                    <div className="font-display text-[26px] font-bold leading-tight">Flat monthly rate</div>
-                    <div className="mt-1 text-[13px] text-ink-faint">quoted on the call, no surprises</div>
-                  </>
-                )}
-              </div>
             </div>
+
+            <ol className="relative mt-8 grid gap-3 sm:grid-cols-3">
+              {o.phases.map((ph, i) => (
+                <li key={ph.label} className="rounded-2xl border border-line bg-paper px-5 py-4">
+                  <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-faint">Step {i + 1}</div>
+                  <div className="mt-1 font-display text-[19px] font-bold leading-tight">{ph.label}</div>
+                  {ph.price ? (
+                    <div className="mt-2 font-display text-[22px] font-extrabold leading-none tracking-tight text-ember">{ph.price}</div>
+                  ) : (
+                    <div className="mt-2 text-[13px] font-semibold text-ember">Quoted on the call</div>
+                  )}
+                  <p className="mt-2 text-[13.5px] leading-snug text-ink-muted">{ph.note}</p>
+                </li>
+              ))}
+            </ol>
 
             <ul className="relative mt-8 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
               {o.includes.map((inc) => (
@@ -416,7 +466,7 @@ function Offer() {
                 {site.cta.primary}
                 <ArrowIcon />
               </a>
-              <span className="text-[14px] text-ink-faint">No pitch deck. Twenty minutes, then a plan and a price.</span>
+              <span className="text-[14px] text-ink-faint">No pitch deck. Twenty minutes, a live demo, then a plan and a price.</span>
             </div>
           </div>
         </Reveal>
@@ -515,63 +565,6 @@ function Testimonials() {
         </div>
       </div>
     </section>
-  )
-}
-
-/* ───────────────── games ───────────────── */
-
-const hueClass = {
-  sky: 'from-sky-400 to-blue-600',
-  ember: 'from-ember to-rose-600',
-  moss: 'from-moss to-emerald-700',
-} as const
-
-function Games() {
-  const g = site.games
-  return (
-    <section id="games" className="scroll-mt-20">
-      <div className="container-x py-20 lg:py-28">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr,1.1fr] lg:items-center lg:gap-16">
-          <Reveal>
-            <SectionHeading eyebrow="On the side" title={g.heading} sub={g.sub} />
-          </Reveal>
-          <div className="grid grid-cols-3 gap-3 sm:gap-5">
-            {g.items.map((item, i) => (
-              <Reveal key={item.slug} delay={i * 0.08}>
-                <GameCard item={item} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function GameCard({ item }: { item: (typeof site.games.items)[number] }) {
-  const [failed, setFailed] = useState(false)
-  const inner = (
-    <>
-      <div className={clsx('relative aspect-square w-full overflow-hidden rounded-[22px] bg-gradient-to-br shadow-card', hueClass[item.hue])}>
-        {!failed ? (
-          <img src={`/games/${item.slug}.png`} alt="" width={512} height={512} loading="lazy" decoding="async" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover" />
-        ) : (
-          <span className="absolute inset-0 grid place-items-center font-display text-[56px] font-extrabold text-white/90">
-            {item.name.charAt(0)}
-          </span>
-        )}
-      </div>
-      <div className="mt-3 font-display text-[14px] font-bold leading-tight sm:text-[17px]">{item.name}</div>
-      <div className="text-[12px] text-ink-muted sm:text-[13px]">{item.blurb}</div>
-    </>
-  )
-  const cls = 'block transition-transform duration-300 hover:-translate-y-1'
-  return item.url ? (
-    <a href={item.url} target="_blank" rel="noreferrer" className={cls}>
-      {inner}
-    </a>
-  ) : (
-    <div className={cls}>{inner}</div>
   )
 }
 
@@ -689,17 +682,17 @@ function Contact() {
           <form onSubmit={onSubmit} className="p-8 sm:p-10 lg:p-12" noValidate>
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Your name" value={form.name} onChange={set('name')} autoComplete="name" disabled={busy} error={errors.some((e) => e.includes('name'))} />
-              <Field label="Business" value={form.business} onChange={set('business')} autoComplete="organization" placeholder="Barnhart Roofing" disabled={busy} />
-              <Field label="Phone" type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" placeholder="(512) 555-0134" disabled={busy} error={errors.some((e) => e.includes('phone'))} />
+              <Field label="Business" value={form.business} onChange={set('business')} autoComplete="organization" placeholder={site.contact.businessPlaceholder} disabled={busy} />
+              <Field label="Phone" type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" placeholder="(555) 555-0134" disabled={busy} error={errors.some((e) => e.includes('phone'))} />
               <Field label="Email" type="email" value={form.email} onChange={set('email')} autoComplete="email" placeholder="you@company.com" disabled={busy} error={errors.some((e) => e.includes('email'))} />
             </div>
             <div className="mt-5">
               <Field
-                label="Where do the hours go?"
+                label={site.contact.messageLabel}
                 multiline
                 value={form.message}
                 onChange={set('message')}
-                placeholder="Quotes take all evening, invoices go out late, calls get missed, nobody chases follow-ups..."
+                placeholder={site.contact.messagePlaceholder}
                 disabled={busy}
                 error={errors.some((e) => e.includes('message'))}
               />
@@ -812,11 +805,20 @@ function PlusIcon() {
     </svg>
   )
 }
-function GearIcon() {
+function ChatIcon() {
   return (
     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <circle cx="12" cy="12" r="3" />
-      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <path d="M8 9h8M8 13h5" />
+    </svg>
+  )
+}
+function ServerIcon() {
+  return (
+    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="3" y="3" width="18" height="7" rx="2" />
+      <rect x="3" y="14" width="18" height="7" rx="2" />
+      <path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6" />
     </svg>
   )
 }

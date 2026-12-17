@@ -1,6 +1,6 @@
 import { site } from '../../content/site'
 
-/** Sticky bottom bar on phones: owners read this site from a truck. */
+/** Sticky bottom bar on phones. */
 export function MobileCtaBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/90 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl md:hidden">

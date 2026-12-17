@@ -3,8 +3,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import clsx from 'clsx'
 
 /**
- * A looping, self-playing activity feed: what AI does across a business in
- * a day, front of house and back office. Pure CSS + framer-motion.
+ * A looping, self-playing activity feed: a day of a private, on-prem AI
+ * assistant at a professional firm. Pure CSS + framer-motion.
  */
 
 type Tone = 'ember' | 'moss' | 'ink'
@@ -15,73 +15,73 @@ type Item = {
   detail: string
   status: string
   tone: Tone
-  side: 'Front of house' | 'Back office'
+  side: 'Staff question' | 'Drafting' | 'On your server'
 }
 
 const ITEMS: Item[] = [
   {
-    icon: <PhoneGlyph />,
-    title: 'Missed call from (512) 555-0134',
-    detail: 'Texted back in 8 seconds. Booked Tue 9:00 AM.',
-    status: 'Booked',
+    icon: <InboxGlyph />,
+    title: '"What did we recommend for the Elm St lift station?"',
+    detail: 'Answered from the 2017 study and the 2019 amendment. 2 sources.',
+    status: 'Cited',
     tone: 'moss',
-    side: 'Front of house',
+    side: 'Staff question',
   },
   {
     icon: <DocGlyph />,
-    title: 'Quote #2041 drafted from site notes',
-    detail: 'Three line items, your pricing. Sent for e-signature.',
-    status: 'Sent',
+    title: 'Engagement letter drafted',
+    detail: 'From the firm template and last year\u2019s file. Sent to a partner for review.',
+    status: 'Draft',
     tone: 'ember',
-    side: 'Back office',
-  },
-  {
-    icon: <CalendarGlyph />,
-    title: 'Rain Thursday, schedule rebalanced',
-    detail: '3 outdoor jobs moved to Friday. Customers notified.',
-    status: 'Done',
-    tone: 'ink',
-    side: 'Back office',
-  },
-  {
-    icon: <MailGlyph />,
-    title: 'Quote follow-up, day 3',
-    detail: '"Still interested?" Customer replied: yes, book it.',
-    status: 'Won',
-    tone: 'moss',
-    side: 'Front of house',
-  },
-  {
-    icon: <ReceiptGlyph />,
-    title: 'Invoice created from finished job',
-    detail: 'Pay-online link texted to the customer.',
-    status: 'Sent',
-    tone: 'ember',
-    side: 'Back office',
+    side: 'Drafting',
   },
   {
     icon: <ChartGlyph />,
-    title: 'Weekly numbers note',
-    detail: 'Revenue, margin, cash, and what’s stuck, in plain English.',
-    status: 'Emailed',
+    title: 'Prompts sent to outside AI vendors today',
+    detail: 'All requests answered by the model on your server.',
+    status: '0',
     tone: 'ink',
-    side: 'Back office',
+    side: 'On your server',
   },
   {
-    icon: <InboxGlyph />,
-    title: 'Supplier bill matched to job',
-    detail: 'Filed against the right job. No double entry.',
-    status: 'Done',
-    tone: 'ink',
-    side: 'Back office',
+    icon: <MailGlyph />,
+    title: 'IRS notice summarized',
+    detail: 'CP2000 explained in plain English, response outline attached.',
+    status: 'Ready',
+    tone: 'ember',
+    side: 'Drafting',
   },
   {
     icon: <StarGlyph />,
-    title: 'Review request after job close',
-    detail: 'Customer left 5 stars on Google.',
-    status: '5 stars',
+    title: '"Do we have a brief on spoliation sanctions?"',
+    detail: '3 prior briefs found. Restricted matters hidden from this user.',
+    status: 'Cited',
     tone: 'moss',
-    side: 'Front of house',
+    side: 'Staff question',
+  },
+  {
+    icon: <CalendarGlyph />,
+    title: 'Nightly index of new files',
+    detail: '214 documents added from the shared drive. Permissions kept.',
+    status: 'Done',
+    tone: 'ink',
+    side: 'On your server',
+  },
+  {
+    icon: <PhoneGlyph />,
+    title: '"What\u2019s our PTO policy for part-time staff?"',
+    detail: 'Answered from the employee handbook, section 4.2.',
+    status: 'Cited',
+    tone: 'moss',
+    side: 'Staff question',
+  },
+  {
+    icon: <ReceiptGlyph />,
+    title: 'Model updated overnight',
+    detail: 'New open model tested and rolled out. No downtime.',
+    status: 'Updated',
+    tone: 'ink',
+    side: 'On your server',
   },
 ]
 
@@ -107,7 +107,7 @@ export function OpsFeed({ className }: { className?: string }) {
   return (
     <div
       className={clsx('relative mx-auto w-full max-w-[440px]', className)}
-      aria-label="Demo: a day of AI activity across a business, front of house and back office"
+      aria-label="Demo: a day of private AI activity at a professional firm, all running on an in-office server"
     >
       <div className="card overflow-hidden shadow-lift">
         <div className="flex items-center justify-between border-b border-line bg-paper-deep/60 px-5 py-3.5">
@@ -116,7 +116,7 @@ export function OpsFeed({ className }: { className?: string }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-moss opacity-60" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-moss" />
             </span>
-            <span className="text-[13px] font-semibold text-ink">AI activity</span>
+            <span className="text-[13px] font-semibold text-ink">Private AI · in-office server</span>
           </div>
           <span className="text-[12px] text-ink-faint">Example day</span>
         </div>
@@ -149,9 +149,9 @@ export function OpsFeed({ className }: { className?: string }) {
           transition={{ delay: 0.6, duration: 0.6 }}
           className="flex items-center gap-4 whitespace-nowrap rounded-full border border-line bg-white px-4 py-2 text-[12px] font-medium text-ink-muted shadow-lift"
         >
-          <span className="flex items-center gap-1.5"><Dot tone="moss" /> Front of house</span>
-          <span className="flex items-center gap-1.5"><Dot tone="ember" /> Back office</span>
-          <span className="flex items-center gap-1.5"><Dot tone="ink" /> Ops &amp; numbers</span>
+          <span className="flex items-center gap-1.5"><Dot tone="moss" /> Answers</span>
+          <span className="flex items-center gap-1.5"><Dot tone="ember" /> Drafts</span>
+          <span className="flex items-center gap-1.5"><Dot tone="ink" /> Server</span>
         </motion.div>
       </div>
     </div>

@@ -9,9 +9,9 @@ export const site = {
   brand: {
     name: "AI Baker",
     domain: "aibaker.io",
-    tagline: "AI for the whole business, front desk to back office.",
+    tagline: "Private AI that runs in your office, on your server, under your control.",
     description:
-      "I help Austin businesses put AI to work: answering customers, chasing quotes, drafting invoices, keeping the schedule, reporting the numbers. Built and run by Ronald Barnhart.",
+      "I install private, on-premises AI for professional firms: a ChatGPT-style assistant that searches your own files, runs on a server in your office, and never sends client data to the cloud. Assessment, pilot, rollout, then one flat monthly fee. Built and run by Ronald Barnhart.",
   },
 
   person: {
@@ -28,107 +28,153 @@ export const site = {
 
   cta: {
     primary: "Book a 20-min call",
+    secondary: "See a live demo",
     // TODO: point this at a Calendly/Cal.com/Google appointment link once one exists.
     // Until then it scrolls to the form at the bottom of the page.
     bookingUrl: "#contact",
   },
 
   hero: {
-    eyebrow: "Austin, TX · AI for local businesses",
-    headline: ["Put AI to work", "in your business."],
-    sub: "Not a chatbot bolted onto your website. I wire AI into how your business actually runs: the phone, the inbox, the quotes, the invoices, the schedule, the numbers. The busywork gets done. You run the business.",
-    trust: "I've saved small businesses $800–$3,000 a month by replacing software subscriptions with custom tools. Built and run by one Austin engineer.",
+    eyebrow: "Private AI for CPA, law, engineering, and medical offices",
+    headline: ["AI for your firm.", "Not for the cloud."],
+    sub: "Your team gets a fast, ChatGPT-style assistant that knows your files: engagement letters, past projects, policies, the scanned archive nobody can search. It runs on a server in your office. Client data never leaves the building, and the price is one flat monthly fee.",
+    trust: "Installed, secured, and managed by one engineer with 8+ years building production software. You talk to me, not a ticket queue.",
   },
 
   pain: {
-    heading: "You're the bottleneck, and you know it.",
-    body: "Every quote, invoice, follow-up, schedule change, and month-end number runs through you or someone you pay to push paper. Customers wait on you. Money waits on you. The tools that were supposed to help just gave you more tabs to check. Meanwhile the businesses using AI well are quoting faster, collecting sooner, and answering every call.",
+    heading: "Your people are already using AI. You just can't see where the data goes.",
+    body: "Staff paste client documents into free chatbots because it saves them an hour. Regulators and bar associations have noticed: the IRS now tells tax practitioners to protect taxpayer data when they use AI, and the ABA and the State Bar of Texas say lawyers must understand where confidential information goes. Banning it doesn't work. Giving them a safe one does.",
     points: [
       {
-        title: "Nights spent on paperwork",
-        text: "Quotes, invoices, and follow-ups get done after hours, or don't get done.",
+        title: "Client data in someone else's cloud",
+        text: "Every prompt into a consumer chatbot is a copy of your client's information on a server you don't control, under terms you didn't negotiate.",
       },
       {
-        title: "Customers waiting on you",
-        text: "Missed calls, slow replies, and quotes that go quiet cost you jobs you already paid to win.",
+        title: "Years of files nobody can search",
+        text: "Old proposals, plan sets, workpapers, and memos sit on a file share. The answer exists. Finding it takes an afternoon or a senior person's memory.",
       },
       {
-        title: "Numbers you find out about late",
-        text: "Cash, margin, and what's stuck in the pipeline shouldn't be a surprise at tax time.",
+        title: "Per-seat AI bills that only go up",
+        text: "Cloud AI is priced per user, per month, forever. Add five staff and the bill grows. A server you own doesn't care how many people use it.",
       },
     ],
   },
 
   automate: {
-    heading: "Where AI goes to work",
-    sub: "Two sides to every business. I automate both, and they talk to each other.",
+    heading: "What you get",
+    sub: "A private AI workspace for your whole team, and the infrastructure underneath it, installed and run for you.",
     groups: [
       {
         key: "front",
-        title: "Front of house",
-        blurb: "Everything a customer touches.",
+        title: "For your team",
+        blurb: "What staff see on day one.",
         items: [
-          { title: "Calls answered, missed calls texted back", text: "Within seconds, in your voice, 24/7. Books the appointment while you're busy." },
-          { title: "Inbox and lead replies", text: "Quotes questions, product questions, 'are you open Saturday?' answered on their own. Escalates the rest to you." },
-          { title: "Quote and estimate follow-up", text: "Chases every open quote until it's won, lost, or expired. No spreadsheet of who to call back." },
-          { title: "Reminders and reviews", text: "Appointment reminders, no-show recovery, and review requests after every finished job." },
+          { title: "A private chat assistant", text: "Drafting, summarizing, rewriting, and Q&A in a familiar ChatGPT-style interface. Signed in with your existing Microsoft or Google accounts." },
+          { title: "Answers from your own files", text: "Ask about any past project, policy, or engagement and get an answer with links to the source documents, so staff can check the work." },
+          { title: "Connected to your tools", text: "Read-only hooks into the systems you already use (document management, practice software, shared drives) so the AI can look things up for you." },
+          { title: "Permissions that match your firm", text: "Partners, staff, and admins see what they should. Matter or client folders stay walled off from people who shouldn't see them." },
         ],
       },
       {
         key: "back",
-        title: "Back office",
-        blurb: "Everything that happens after the customer says yes.",
+        title: "Under the hood",
+        blurb: "What runs in your server closet.",
         items: [
-          { title: "Quotes and invoices drafted for you", text: "From a voice note, site photos, or job notes. You review and send, or let it send." },
-          { title: "Scheduling and coordination", text: "Bookings land on the calendar, your team gets the day's plan, and changes and cancellations get handled." },
-          { title: "Bookkeeping busywork", text: "Receipts matched to jobs, supplier bills filed, payments reconciled. No double entry." },
-          { title: "Numbers in plain English", text: "A weekly note on revenue, margin, cash, and what's stuck, with where each figure came from." },
+          { title: "Open models on your hardware", text: "Current open-weight models served with Ollama or vLLM on a server sized to your team. No usage meter, no per-token fees." },
+          { title: "Nothing leaves the building", text: "Prompts, documents, and answers stay on your network. No third-party AI vendor ever sees client data." },
+          { title: "Secure remote management", text: "I monitor, patch, and update over an encrypted private network (Tailscale). No open ports, no VPN appliance to babysit." },
+          { title: "Audit logs and backups", text: "Who asked what, and when, recorded on your server. Configuration and indexes backed up so a dead drive is an inconvenience, not a disaster." },
         ],
+      },
+    ],
+  },
+
+  industries: {
+    heading: "Built for firms that can't be careless with data",
+    sub: "Same platform, set up around how each kind of office actually works.",
+    items: [
+      {
+        key: "cpa",
+        title: "CPA and tax firms",
+        text: "The IRS Office of Professional Responsibility's June 2026 AI guidelines put the duty to protect taxpayer data squarely on the practitioner. Keep returns, workpapers, and client letters on a server you control, and still let staff draft and research with AI.",
+        examples: ["Summarize a client's prior-year file before the meeting", "Draft engagement letters and IRS notice responses", "Search years of workpapers in plain English"],
+      },
+      {
+        key: "law",
+        title: "Law firms",
+        text: "ABA Formal Opinion 512 and Texas Ethics Opinion 705 both ask lawyers to understand how an AI tool handles confidential information before using it, and to stay accountable for what it produces. Local AI makes the first question easy to answer.",
+        examples: ["Find every prior brief on an issue across the firm's files", "First drafts of letters, motions, and summaries", "Matter-level access so ethical walls hold"],
+      },
+      {
+        key: "engineering",
+        title: "Engineering and municipal consultants",
+        text: "Decades of reports, plan sets, specs, and council memos, mostly scanned, mostly unsearchable. Index them once and anyone on staff can find what the firm already knows.",
+        examples: ["\"What did we recommend for that lift station in 2017?\"", "Pull specs and past proposal language for a new RFP", "Summarize long reports for a client or board"],
+      },
+      {
+        key: "clinic",
+        title: "Clinics and medical offices",
+        text: "You don't need to fear the cloud to want control. A local system gives you a clear answer to where patient information goes, and a cost that doesn't change when you hire.",
+        examples: ["Draft patient letters and referral summaries for review", "Answer staff questions from your own policies and procedures", "Predictable flat cost, no per-seat licensing"],
       },
     ],
   },
 
   steps: {
     heading: "How it works",
-    sub: "Three steps. The first one is a 20-minute call.",
+    sub: "Three phases. Each one has a clear deliverable, and you can stop after any of them.",
     items: [
       {
         n: "01",
-        title: "I map where the hours go",
-        text: "We talk for twenty minutes, then I spend a week watching how work actually flows through your business: what comes in, who touches it, where it stalls. You get a written plan with the automations ranked by payoff.",
+        title: "Assessment",
+        text: "A short on-site or video review of how your firm works, what data you hold, and where AI would save the most time. You get a written plan: use cases ranked by payoff, the hardware to buy, and a fixed price for the pilot.",
       },
       {
         n: "02",
-        title: "I build it into your tools",
-        text: "Your phone number, inbox, calendar, invoicing, and spreadsheets stay. I connect AI to them so the work gets done where it already lives. If a tool is missing, I set one up.",
+        title: "Pilot",
+        text: "I install the server and a working assistant for a small group, loaded with a real slice of your files. A few weeks of daily use tells you whether it earns its keep before you commit to more.",
       },
       {
         n: "03",
-        title: "I run it and report",
-        text: "Automations break when nobody owns them. I own them. Each month you get a plain-English report: what ran, what it saved, what's next.",
+        title: "Rollout and managed service",
+        text: "Everyone gets access, single sign-on is wired up, permissions are set, and the rest of the archive is indexed. Then I run it: updates, new models, monitoring, backups, and changes as your firm changes.",
       },
     ],
   },
 
   proof: {
-    heading: "Proof of work",
-    sub: "CrewOS is one example of the software I've built. Your tools are designed around your business, your workflow, and what you need to save time and money.",
-    // TODO: record a 60-second screen capture of the AI doing real work (booking a call, drafting an invoice)
+    heading: "See it before you buy it",
+    sub: "The fastest way to judge local AI is to use it. On the call I'll show a working private assistant answering questions from a sample document set, running on modest hardware, with nothing touching the cloud.",
+    // TODO: record a 60-90 second screen capture of the local assistant answering from documents (with sources)
     // and paste the embed URL here to show it above the case studies.
     demoVideoUrl: null as string | null,
     cases: [
       {
+        name: "Private AI lab",
+        url: null as string | null,
+        logo: null as string | null,
+        kicker: "The stack I run every day",
+        headline: "Local models, private chat, and document search on hardware I own",
+        body: "I run the same stack I install for clients on my own servers: open models served locally, a private chat workspace, document search with citations, and agents that use tools, all reachable from anywhere over an encrypted private network and none of it dependent on a cloud AI vendor. It's how I test new models and configurations before they go anywhere near a client.",
+        outcomes: [
+          "Open models served with Ollama and vLLM on a consumer GPU",
+          "Private chat workspace with per-user accounts",
+          "Answers grounded in documents, with sources",
+          "Managed remotely over Tailscale, no open ports",
+        ],
+        accent: "ink" as const,
+      },
+      {
         name: "CrewOS",
-        url: "https://crewos.site",
-        logo: "/apps/crewos.png",
+        url: "https://crewos.site" as string | null,
+        logo: "/apps/crewos.png" as string | null,
         kicker: "Portfolio project · Custom business software",
-        headline: "Lead to quote to schedule to invoice to payroll, in one system",
-        body: "I built the entire operating system a service business runs on. Leads from ads, the website, and the phone land in one pipeline with what each one cost. Quotes go out by text and get signed on a phone. Jobs get scheduled and dispatched. Invoices go out from the field. Crews get paid from the same data. An AI assistant drafts replies, chases quiet leads, and answers questions about the numbers.",
+        headline: "A complete operating system for a service business, with an AI assistant built in",
+        body: "Leads, quotes, scheduling, invoicing, and payroll in one system, plus an AI assistant that drafts replies, chases quiet leads, and answers questions about the numbers. It's production software real crews use, and it's the same engineering discipline that goes into your install.",
         outcomes: [
           "Every lead, quote, job, and dollar in one place",
-          "Quotes sent in minutes, signed from a phone",
-          "Automatic text and email follow-up on every open quote",
-          "AI that drafts, chases, and explains the numbers. You approve, it executes",
+          "AI that drafts, chases, and explains the numbers",
+          "Built, shipped, and maintained by me",
         ],
         accent: "ember" as const,
       },
@@ -136,38 +182,43 @@ export const site = {
   },
 
   offer: {
-    heading: "One engineer. One flat monthly rate.",
-    sub: "No per-seat pricing, no per-call fees, no six-month contract. I find the hours, automate them, and keep it running.",
-    name: "AI Operations Retainer",
-    // TODO: set the real number, e.g. "$2,500/mo". While null the card says the rate is quoted on the call.
-    price: null as string | null,
-    setupNote: "First automations live within two weeks. Month-to-month, cancel anytime.",
-    includes: [
-      "A written map of where your hours go and what to automate first",
-      "Customer-facing AI: calls, texts, inbox, quote follow-up, reviews",
-      "Back-office AI: quotes, invoices, scheduling, bookkeeping busywork",
-      "Works with the phone number, calendar, and tools you already have",
-      "A weekly plain-English numbers note, a monthly report of what it saved",
-      "Ongoing changes as your business changes, no change orders",
-      "Me, by text, when something needs a human",
+    heading: "Clear phases. One flat monthly fee.",
+    sub: "No per-seat pricing, no per-token fees, no surprise usage bills. You own the hardware. I keep it running.",
+    name: "Private AI, managed",
+    // TODO: set real numbers. While null each phase says it's quoted on the call.
+    phases: [
+      { label: "Assessment", price: null as string | null, note: "Fixed fee, credited toward the pilot" },
+      { label: "Pilot", price: null as string | null, note: "A few weeks with a small group on real files" },
+      { label: "Managed service", price: null as string | null, note: "Flat monthly, everyone in the firm included" },
     ],
-    // TODO (your call, not mine): a guarantee converts well but it's a business commitment.
-    // Example: "If it hasn't saved you real hours in the first 30 days, month two is free." Hidden while null.
+    setupNote: "Hardware is a one-time purchase you own. I spec it to your team size and budget.",
+    includes: [
+      "A written AI plan for your firm, ranked by payoff",
+      "Server specified, installed, and secured in your office",
+      "Private chat assistant with single sign-on",
+      "Search and Q&A across your own documents, with sources",
+      "Role- and folder-based permissions",
+      "Remote monitoring, updates, and new models as they ship",
+      "Audit logs and configuration backups",
+      "A short policy your staff can follow, and training to match",
+    ],
+    // TODO (your call): a guarantee converts well but it's a business commitment.
+    // Example: "If the pilot doesn't earn its keep, you don't pay for rollout." Hidden while null.
     guarantee: null as string | null,
   },
 
   about: {
     heading: "Who you'd be working with",
     paragraphs: [
-      "I'm Ronald. I've been building software for over eight years, at S&P Global, BambooHR, and a handful of my own companies. The last few of those were AI products that do real work on their own: reading and answering customer email, recovering sales, quoting, scheduling, and keeping the books straight.",
-      "I live in Austin. I've watched good local businesses run on late nights, sticky notes, and an owner who can't take a day off. That's fixable now, and I fix it with the same systems I run in my own products.",
-      "You won't get an account manager or a sales rep. You'll get me, my number, and a system that does the work.",
+      "I'm Ronald. I've been building software for over eight years, at S&P Global, BambooHR, and a handful of my own companies. The last few of those were AI products that do real work: reading and answering email, quoting, scheduling, and keeping the books straight.",
+      "I also run my own AI on my own hardware: local models, private chat, document search, all managed remotely. When cloud AI started showing up in every professional's workflow, the obvious question was why firms that handle sensitive data weren't doing the same. Now they can, without hiring an IT department to do it.",
+      "You won't get an account manager or a sales rep. You'll get me, my number, and a system you own.",
     ],
     facts: [
       { label: "Based in", value: "Austin, TX" },
       { label: "Building software", value: "8+ years" },
       { label: "Previously", value: "S&P Global, BambooHR" },
-      { label: "Works with", value: "Small businesses across industries: clinics, salons, shops, studios, agencies, and more." },
+      { label: "Works with", value: "CPA and tax firms, law firms, engineering consultants, clinics, and other offices that handle sensitive data." },
     ],
   },
 
@@ -179,69 +230,43 @@ export const site = {
     location?: string;
   }>,
 
-  games: {
-    heading: "I also ship games.",
-    sub: "Mobile games are the hardest software to ship: app-store review, sixty frames a second, players who leave the second something feels off. Same discipline goes into the systems I build for your business.",
-    // Official App Store icons, stored locally at public/games/<slug>.png (512px square).
-    items: [
-      {
-        slug: "cloudhop",
-        name: "CLOUDHOP",
-        blurb: "Bunny Adventure · iOS",
-        url: "https://apps.apple.com/us/app/cloudhop-bunny-adventure/id6813691757" as string | null,
-        hue: "sky" as const,
-      },
-      {
-        slug: "emberbound",
-        name: "Emberbound",
-        blurb: "Endless Descent · iOS",
-        url: "https://apps.apple.com/us/app/emberbound-endless-descent/id6811690793" as string | null,
-        hue: "ember" as const,
-      },
-      {
-        slug: "wrong-turn-factory",
-        name: "Wrong Turn Factory",
-        blurb: "iOS",
-        url: "https://apps.apple.com/us/app/wrong-turn-factory/id6811652960" as string | null,
-        hue: "moss" as const,
-      },
-    ],
-  },
-
   faq: {
-    heading: "Questions owners ask",
+    heading: "Questions firms ask",
     items: [
       {
-        q: "What can AI actually do in the back office?",
-        a: "Anything that's a repeatable decision on top of information you already have. Draft the invoice from the job notes. Match the receipt to the job. Move Thursday's appointments when it rains. Write the weekly numbers note. It won't sign checks or make judgment calls; it does the ninety percent that isn't one.",
+        q: "Are local models actually good enough?",
+        a: "For the work most offices do (drafting, summarizing, answering questions from your own documents) current open models are very capable, and they keep getting better. They won't match the very largest cloud models on every task. The pilot exists so you can judge on your own files before you commit.",
       },
       {
-        q: "Will customers know they're talking to AI?",
-        a: "Yes. It introduces itself as your assistant and never pretends to be you. Customers care that they got a fast, useful reply, not who typed it.",
+        q: "What hardware do we need?",
+        a: "Usually one server with a modern GPU, sized to your headcount and how heavily people use it. A small office can start on a single workstation-class machine. I spec it during the assessment and you buy it outright, so there's no hardware markup hiding in the monthly fee.",
       },
       {
-        q: "What happens when it can't handle something?",
-        a: "It says so, tells the customer you'll follow up, and texts you the full context. You reply once and it picks the thread back up. Same for back-office work: anything uncertain lands in a review queue instead of going out.",
+        q: "Does any data leave our office?",
+        a: "No client data. Prompts, documents, and answers stay on your network. The only outside traffic is my encrypted management connection and software updates, and you can see and control both.",
       },
       {
-        q: "Do I need new software?",
-        a: "Usually not. It works with the phone number, calendar, inbox, and invoicing you already use. If something's missing, I set it up as part of the install.",
+        q: "Does this make us compliant?",
+        a: "It removes the biggest risk (client data going to a third-party AI vendor) and gives you logs and access controls to show your work. Compliance is still your firm's call. I'll help you write a short AI-use policy, and I'm happy to work with your IT provider, malpractice carrier, or compliance advisor.",
       },
       {
-        q: "What kinds of businesses do you work with?",
-        a: "Small businesses across industries, including clinics, salons, shops, studios, and agencies. We start with your workflow, the software you're paying for, and the work taking up your time. Then I build tools and automations around what your business needs.",
+        q: "We already have an IT provider. Does that matter?",
+        a: "Not at all. I handle the AI server and stay out of the rest of your network. I'll coordinate with your IT person on things like firewall rules and single sign-on so nobody steps on anyone.",
       },
       {
         q: "What does it cost?",
-        a: "A flat monthly rate, no per-seat or per-call fees. Book a call and I'll quote it once I know what you want automated.",
+        a: "A fixed fee for the assessment, a fixed price for the pilot, then one flat monthly fee for the managed service, no matter how many people use it. Hardware is a one-time purchase you own. Book a call and I'll give you real numbers once I know your team size.",
       },
     ],
   },
 
   contact: {
     heading: "Book a 20-minute call",
-    sub: "Tell me a little about your business and where the hours go. I'll come back with a plan and a price. Or skip the form and email me directly.",
-    success: "Got it. I'll text or email you within one business day.",
+    sub: "Tell me about your firm and what you'd want AI to help with. I'll show you a live local demo and come back with a plan and a price. Or skip the form and email me directly.",
+    success: "Got it. I'll email you within one business day.",
+    messageLabel: "What would you want AI to help with?",
+    messagePlaceholder: "We have 15 years of project files nobody can search, staff are pasting client docs into ChatGPT, we'd like drafting help but can't send data out...",
+    businessPlaceholder: "Barnhart & Associates, CPAs",
   },
 
   footer: {
@@ -251,7 +276,9 @@ export const site = {
       { name: "firesaas.dev", url: "https://firesaas.dev/" },
     ],
     github: "https://github.com/AgentBurgundy",
+    closing: "Your data stays in your building.",
   },
 } as const;
 
 export type CaseStudy = (typeof site.proof.cases)[number];
+export type Industry = (typeof site.industries.items)[number];

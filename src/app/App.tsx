@@ -27,6 +27,7 @@ const legacyRedirects: Record<string, string> = {
   "/about": "/#about",
   "/projects": "/#proof",
   "/services": "/#automate",
+  "/industries": "/#industries",
   "/experience": "/#about",
   "/contact": "/#contact",
   "/resume": "/#about",
